@@ -14,7 +14,6 @@ jobs:
       packages: read
       pull-requests: write
     uses: composable-delivery/sf-eca-registry-kit/.github/workflows/validate.yml@3f2c9dc749611b91aca432aadb010f2713766a0d
-    secrets: inherit
   scratch-deploy:
     permissions:
       contents: read
@@ -22,7 +21,8 @@ jobs:
       pull-requests: read
     if: github.event_name == 'pull_request_target' && github.event.action == 'labeled' && github.event.label.name == 'approve-deploy'
     uses: composable-delivery/sf-eca-registry-kit/.github/workflows/scratch-deploy.yml@3f2c9dc749611b91aca432aadb010f2713766a0d
-    secrets: inherit
+    secrets:
+      DEVHUB_SFDX_AUTH_URL: ${{ secrets.DEVHUB_SFDX_AUTH_URL }}
   release:
     permissions:
       contents: write
@@ -31,7 +31,6 @@ jobs:
       attestations: write
     if: startsWith(github.ref, 'refs/tags/v')
     uses: composable-delivery/sf-eca-registry-kit/.github/workflows/release.yml@3f2c9dc749611b91aca432aadb010f2713766a0d
-    secrets: inherit
   site:
     permissions:
       contents: read

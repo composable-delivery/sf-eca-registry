@@ -31,7 +31,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - localhost:1717: http://localhost:1717/OauthRedirect (this machine: a program listening on that port receives the code)
 - Origin: The plan names no callback URL, so the plugin writes the one above.
-- Client: This plugin (sf eca mcp login and sf eca mcp proxy): http://localhost:1717/OauthRedirect
+- Client: This plugin (sf eca mcp connect and sf eca proxy): http://localhost:1717/OauthRedirect
 - Use: This flow does not redirect anyone, but the org stores these URLs as the app's redirect targets.
 
 ### Client, tokens and network

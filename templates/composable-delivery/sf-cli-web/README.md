@@ -27,7 +27,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 ### Where authorization codes are sent
 
 - localhost:1717: http://localhost:1717/OauthRedirect (this machine: a program listening on that port receives the code)
-- Client: This plugin (sf eca mcp login and sf eca mcp proxy): http://localhost:1717/OauthRedirect
+- Client: This plugin (sf eca mcp connect and sf eca proxy): http://localhost:1717/OauthRedirect
 
 ### Client, tokens and network
 
