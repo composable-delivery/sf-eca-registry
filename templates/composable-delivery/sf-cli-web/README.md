@@ -1,7 +1,7 @@
 <!-- summary:start -->
 # Salesforce CLI Web Login with Your Own App
 
-`composable-delivery/sf-cli-web` version 0.0.1
+`composable-delivery/sf-cli-web` version 0.0.2
 
 Template published by MuseLab (@composable-delivery), included in the official registry reviewed by its maintainers and shipped with this plugin version.
 
@@ -15,7 +15,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 ### Who can use the app
 
-- Users: Decided when the app is deployed, by the admin who deploys it. The plugin recommends admin-approved access: only users who hold a permission set made for the app can use it.
+- Users: Only users who hold the app's permission set can use it. The deploy creates that permission set, unless it is given another name or told not to.
 - Session level: Standard: no second factor is required by the app.
 
 ### What the app is allowed to do
@@ -27,7 +27,6 @@ Template published by MuseLab (@composable-delivery), included in the official r
 ### Where authorization codes are sent
 
 - localhost:1717: http://localhost:1717/OauthRedirect (this machine: a program listening on that port receives the code)
-- Client: This plugin (sf eca mcp connect and sf eca proxy): http://localhost:1717/OauthRedirect
 
 ### Client, tokens and network
 
@@ -40,12 +39,12 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - Label: CLI Web Login
 - Description: Used by the Salesforce CLI command sf org login web.
-- Contact email: ${ADMIN_EMAIL}
+- Contact email: ${ECA_CONTACT_EMAIL__CLIWEBLOGIN}
 
 ## Parameters
 
 - NAME (string, required), default: CliWebLogin
-- ADMIN_EMAIL (email, required)
+- ADMIN_EMAIL (email)
 - OAUTH_LOCAL_PORT (integer), default: 1717
 
 ## Risks
@@ -68,7 +67,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 ## Description from MuseLab
 
 - Name: Salesforce CLI Web Login with Your Own App
-- Version: 0.0.1
+- Version: 0.0.2
 - Says it is for: Salesforce CLI (sf org login web)
 - Category: Developer Tools
 - Summary: For orgs that do not use Salesforce's default app for 'sf org login web'.

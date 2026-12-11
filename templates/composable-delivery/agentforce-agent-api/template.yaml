@@ -5,7 +5,7 @@ kind: ExternalClientAppTemplate
 metadata:
   id: agentforce-agent-api
   name: Agentforce Agent API Client
-  version: 0.0.1
+  version: 0.0.2
   platform:
     name: Agentforce Agent API
     documentationUrl: https://developer.salesforce.com/docs/ai/agentforce/guide/agent-api-get-started.html
@@ -29,7 +29,6 @@ parameters:
   - id: ADMIN_EMAIL
     label: Administrator Contact Email
     type: email
-    required: true
     helpText: Email address of the person responsible for this app.
 
 blueprint:

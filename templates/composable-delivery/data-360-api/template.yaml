@@ -5,7 +5,7 @@ kind: ExternalClientAppTemplate
 metadata:
   id: data-360-api
   name: Data 360 (Data Cloud) API
-  version: 0.0.1
+  version: 0.0.2
   platform:
     name: Data 360 (Data Cloud) APIs
     documentationUrl: https://developer.salesforce.com/docs/data/data-cloud-dev/guide/dc-quick-start.html
@@ -30,7 +30,6 @@ parameters:
   - id: ADMIN_EMAIL
     label: Administrator Contact Email
     type: email
-    required: true
     helpText: Email address of the person responsible for this app.
 
 blueprint:

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-plan.schema.json
+# External Client App plan, as resolved for the deploy that produced this app's metadata.
+# Template: composable-delivery/sf-cli-web 0.0.2
+
+apiVersion: eca/v1
+kind: ExternalClientAppPlan
+metadata:
+  name: CliWebLogin
+  label: CLI Web Login
+  description: Used by the Salesforce CLI command sf org login web.
+  contactEmail: admin@example.com
+  distributionState: Local
+  isProtected: false
+oauth:
+  flowType: web-server
+  callbackUrls:
+    - http://localhost:1717/OauthRedirect
+  scopes:
+    - Api
+    - Web
+    - RefreshToken
+  isPkceRequired: true
+  isRefreshTokenRotationEnabled: true
+policies:
+  ipRelaxationPolicyType: Enforce
+  requiredSessionLevel: STANDARD
+  refreshTokenPolicyType: SpecificLifetime
+  refreshTokenValidityPeriod: 30
+  refreshTokenValidityUnit: Days
+source:
+  packaged:
+    layout: shared
+    packageDirectory: unpackaged/ecas
+    files:
+      - unpackaged/ecas/externalClientApps/CliWebLogin.eca-meta.xml
+      - unpackaged/ecas/extlClntAppOauthSettings/CliWebLogin.ecaOauth-meta.xml
+      - unpackaged/ecas/permissionsets/CliWebLogin_Access.permissionset-meta.xml
+  unpackaged:
+    layout: shared
+    packageDirectory: unpackaged/ecas
+    files:
+      - unpackaged/ecas/extlClntAppOauthPolicies/CliWebLogin_defaultPolicy.ecaOauthPlcy-meta.xml
+      - unpackaged/ecas/extlClntAppPolicies/CliWebLogin_defaultPolicy.ecaPlcy-meta.xml

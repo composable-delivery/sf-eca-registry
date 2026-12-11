@@ -1,7 +1,7 @@
 <!-- summary:start -->
 # Agentforce Models API Client
 
-`composable-delivery/agentforce-models-api` version 0.0.1
+`composable-delivery/agentforce-models-api` version 0.0.2
 
 Template published by MuseLab (@composable-delivery), included in the official registry reviewed by its maintainers and shipped with this plugin version.
 
@@ -15,7 +15,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 ### Who can use the app
 
-- Users: Decided when the app is deployed, by the admin who deploys it. The plugin recommends admin-approved access: only users who hold a permission set made for the app can use it.
+- Users: Only users who hold the app's permission set can use it. The deploy creates that permission set, unless it is given another name or told not to.
 - Run-as user: Not named yet. The admin who deploys the app names the user with --run-as, and every access token acts as that user.
 - Login: None. Nobody signs in: the app gets its tokens with its consumer key and secret. Salesforce warns: "With this flow enabled, any person or app that has access to your external client app's consumer key and consumer secret can get an access token."
 - Assigned to the run-as user: No. Nobody holds these permission sets until they are assigned
@@ -30,7 +30,6 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - localhost:1717: http://localhost:1717/OauthRedirect (this machine: a program listening on that port receives the code)
 - Origin: The plan names no callback URL, so the plugin writes the one above.
-- Client: This plugin (sf eca mcp connect and sf eca proxy): http://localhost:1717/OauthRedirect
 - Use: This flow does not redirect anyone, but the org stores these URLs as the app's redirect targets.
 
 ### Client, tokens and network
@@ -49,12 +48,12 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - Label: Models API Client
 - Description: Used by a server-side program to call the Agentforce Models API.
-- Contact email: ${ADMIN_EMAIL}
+- Contact email: ${ECA_CONTACT_EMAIL__MODELSAPICLIENT}
 
 ## Parameters
 
 - NAME (string, required), default: ModelsApiClient
-- ADMIN_EMAIL (email, required)
+- ADMIN_EMAIL (email)
 
 ## Risks
 
@@ -73,7 +72,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 ## Description from MuseLab
 
 - Name: Agentforce Models API Client
-- Version: 0.0.1
+- Version: 0.0.2
 - Says it is for: Agentforce Models API
 - Category: AI & Agents
 - Summary: For a server-side program that calls large language models through the Agentforce Models API, with no person present.

@@ -5,7 +5,7 @@ kind: ExternalClientAppTemplate
 metadata:
   id: web-app
   name: Web Server Flow Application
-  version: 0.0.1
+  version: 0.0.2
   platform:
     name: OAuth 2.0 web server flow client
     documentationUrl: https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_web_server_flow.htm
@@ -28,7 +28,6 @@ parameters:
   - id: ADMIN_EMAIL
     label: Administrator Contact Email
     type: email
-    required: true
     helpText: Email address of the person responsible for this app.
 
   - id: CALLBACK_URL

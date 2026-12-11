@@ -1,7 +1,7 @@
 <!-- summary:start -->
 # Salesforce CLI JWT Login
 
-`composable-delivery/sf-cli-jwt` version 0.0.1
+`composable-delivery/sf-cli-jwt` version 0.0.2
 
 Template published by MuseLab (@composable-delivery), included in the official registry reviewed by its maintainers and shipped with this plugin version.
 
@@ -15,7 +15,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 ### Who can use the app
 
-- Users: Decided when the app is deployed, by the admin who deploys it. The plugin recommends admin-approved access: only users who hold a permission set made for the app can use it.
+- Users: Only users who hold the app's permission set can use it. The deploy creates that permission set, unless it is given another name or told not to.
 - Login: None. Whoever holds the app's private key can act as any pre-authorized user without a password, a second factor or a login screen.
 - Session level: Standard: no second factor is required by the app.
 
@@ -28,7 +28,6 @@ Template published by MuseLab (@composable-delivery), included in the official r
 ### Where authorization codes are sent
 
 - localhost:1717: http://localhost:1717/OauthRedirect (this machine: a program listening on that port receives the code)
-- Client: This plugin (sf eca mcp connect and sf eca proxy): http://localhost:1717/OauthRedirect
 - Use: This flow does not redirect anyone, but the org stores these URLs as the app's redirect targets.
 
 ### Client, tokens and network
@@ -50,12 +49,12 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - Label: CLI JWT Login
 - Description: Used by the Salesforce CLI command sf org login jwt.
-- Contact email: ${ADMIN_EMAIL}
+- Contact email: ${ECA_CONTACT_EMAIL__CLIJWTLOGIN}
 
 ## Parameters
 
 - NAME (string, required), default: CliJwtLogin
-- ADMIN_EMAIL (email, required)
+- ADMIN_EMAIL (email)
 
 ## Risks
 
@@ -77,7 +76,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 ## Description from MuseLab
 
 - Name: Salesforce CLI JWT Login
-- Version: 0.0.1
+- Version: 0.0.2
 - Says it is for: Salesforce CLI (sf org login jwt)
 - Category: CI/CD & DevOps
 - Summary: For signing in to an org with 'sf org login jwt', for example from a CI job, with no person present.

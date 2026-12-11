@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-plan.schema.json
+# External Client App plan, as resolved for the deploy that produced this app's metadata.
+# Template: composable-delivery/tableau-server 0.0.2
+
+apiVersion: eca/v1
+kind: ExternalClientAppPlan
+metadata:
+  name: BiServerLogin
+  label: BI Server Login
+  description: Used by Tableau Server to connect to Salesforce.
+  contactEmail: admin@example.com
+  distributionState: Local
+  isProtected: false
+oauth:
+  flowType: web-server
+  callbackUrls:
+    - https://tableau.example.com/auth/add_oauth_token
+  scopes:
+    - OpenID
+    - Profile
+    - Email
+    - Address
+    - Phone
+    - Api
+    - RefreshToken
+  isPkceRequired: true
+  isRefreshTokenRotationEnabled: true
+policies:
+  ipRelaxationPolicyType: Enforce
+  requiredSessionLevel: STANDARD
+  refreshTokenPolicyType: SpecificLifetime
+  refreshTokenValidityPeriod: 30
+  refreshTokenValidityUnit: Days
+source:
+  packaged:
+    layout: shared
+    packageDirectory: unpackaged/ecas
+    files:
+      - unpackaged/ecas/externalClientApps/BiServerLogin.eca-meta.xml
+      - unpackaged/ecas/extlClntAppOauthSettings/BiServerLogin.ecaOauth-meta.xml
+      - unpackaged/ecas/permissionsets/BiServerLogin_Access.permissionset-meta.xml
+  unpackaged:
+    layout: shared
+    packageDirectory: unpackaged/ecas
+    files:
+      - unpackaged/ecas/extlClntAppOauthPolicies/BiServerLogin_defaultPolicy.ecaOauthPlcy-meta.xml
+      - unpackaged/ecas/extlClntAppPolicies/BiServerLogin_defaultPolicy.ecaPlcy-meta.xml

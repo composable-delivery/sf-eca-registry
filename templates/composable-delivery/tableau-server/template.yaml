@@ -5,7 +5,7 @@ kind: ExternalClientAppTemplate
 metadata:
   id: tableau-server
   name: Tableau Server Custom OAuth Client
-  version: 0.0.1
+  version: 0.0.2
   platform:
     name: Tableau Server
     documentationUrl: https://help.tableau.com/current/server/en-us/config_oauth_sfdc.htm
@@ -28,7 +28,6 @@ parameters:
   - id: ADMIN_EMAIL
     label: Administrator Contact Email
     type: email
-    required: true
     helpText: Email address of the person responsible for this app.
 
   - id: TABLEAU_SERVER_FQDN

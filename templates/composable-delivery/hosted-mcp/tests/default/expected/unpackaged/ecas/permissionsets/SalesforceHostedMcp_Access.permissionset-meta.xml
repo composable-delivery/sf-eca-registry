@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Created by sf-cli-plugin-eca to control who may use the External Client App SalesforceHostedMcp. It grants no object, field, system or user permissions. Users who hold it are pre-authorized for the app.</description>
+    <label>SalesforceHostedMcp access</label>
+</PermissionSet>

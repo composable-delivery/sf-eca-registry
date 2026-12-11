@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-plan.schema.json
+# External Client App plan, as resolved for the deploy that produced this app's metadata.
+# Template: composable-delivery/hosted-mcp 0.0.2
+
+apiVersion: eca/v1
+kind: ExternalClientAppPlan
+metadata:
+  name: SalesforceMcpClients
+  label: 'Salesforce MCP: Claude, Claude Code'
+  description: Used by MCP clients to connect to the Hosted MCP servers run by Salesforce.
+  contactEmail: admin@example.com
+  distributionState: Local
+  isProtected: false
+oauth:
+  flowType: web-server
+  callbackUrls:
+    - https://claude.ai/api/mcp/auth_callback
+    - http://localhost:8123/callback
+  scopes:
+    - MCP
+    - RefreshToken
+  isConsumerSecretOptional: true
+  isNamedUserJwtEnabled: true
+  isSecretRequiredForRefreshToken: false
+  isPkceRequired: true
+  isRefreshTokenRotationEnabled: true
+policies:
+  ipRelaxationPolicyType: Enforce
+  requiredSessionLevel: STANDARD
+  refreshTokenPolicyType: SpecificLifetime
+  refreshTokenValidityPeriod: 30
+  refreshTokenValidityUnit: Days
+source:
+  packaged:
+    layout: shared
+    packageDirectory: unpackaged/ecas
+    files:
+      - unpackaged/ecas/externalClientApps/SalesforceMcpClients.eca-meta.xml
+      - unpackaged/ecas/extlClntAppOauthSettings/SalesforceMcpClients.ecaOauth-meta.xml
+      - unpackaged/ecas/permissionsets/SalesforceMcpClients_Access.permissionset-meta.xml
+  unpackaged:
+    layout: shared
+    packageDirectory: unpackaged/ecas
+    files:
+      - unpackaged/ecas/extlClntAppOauthPolicies/SalesforceMcpClients_defaultPolicy.ecaOauthPlcy-meta.xml
+      - unpackaged/ecas/extlClntAppPolicies/SalesforceMcpClients_defaultPolicy.ecaPlcy-meta.xml

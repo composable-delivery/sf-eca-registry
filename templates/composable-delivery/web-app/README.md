@@ -1,7 +1,7 @@
 <!-- summary:start -->
 # Web Server Flow Application
 
-`composable-delivery/web-app` version 0.0.1
+`composable-delivery/web-app` version 0.0.2
 
 Template published by MuseLab (@composable-delivery), included in the official registry reviewed by its maintainers and shipped with this plugin version.
 
@@ -15,7 +15,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 ### Who can use the app
 
-- Users: Decided when the app is deployed, by the admin who deploys it. The plugin recommends admin-approved access: only users who hold a permission set made for the app can use it.
+- Users: Only users who hold the app's permission set can use it. The deploy creates that permission set, unless it is given another name or told not to.
 - Session level: Standard: no second factor is required by the app.
 
 ### What the app is allowed to do
@@ -38,12 +38,12 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - Label: Web Application
 - Description: Used by a web application to sign users in with Salesforce.
-- Contact email: ${ADMIN_EMAIL}
+- Contact email: ${ECA_CONTACT_EMAIL__WEBAPP}
 
 ## Parameters
 
 - NAME (string, required), default: WebApp
-- ADMIN_EMAIL (email, required)
+- ADMIN_EMAIL (email)
 - CALLBACK_URL (string, required)
 
 ## Risks
@@ -63,7 +63,7 @@ None reported.
 ## Description from MuseLab
 
 - Name: Web Server Flow Application
-- Version: 0.0.1
+- Version: 0.0.2
 - Says it is for: OAuth 2.0 web server flow client
 - Category: Custom
 - Summary: For a web application with a server-side back end that signs users in to Salesforce.

@@ -5,7 +5,7 @@ kind: ExternalClientAppTemplate
 metadata:
   id: hosted-mcp
   name: Salesforce Hosted MCP Server Client
-  version: 0.0.1
+  version: 0.0.2
   platform:
     name: Salesforce Hosted MCP Servers
     documentationUrl: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html
@@ -29,7 +29,6 @@ parameters:
   - id: ADMIN_EMAIL
     label: Administrator Contact Email
     type: email
-    required: true
     helpText: Email address of the person responsible for this app.
 
   - id: MCP_CLIENTS

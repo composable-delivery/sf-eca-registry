@@ -15,7 +15,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 ### Who can use the app
 
-- Users: Decided when the app is deployed, by the admin who deploys it. The plugin recommends admin-approved access: only users who hold a permission set made for the app can use it.
+- Users: Only users who hold the app's permission set can use it. The deploy creates that permission set, unless it is given another name or told not to.
 - Login: None. Whoever holds the app's private key can act as any pre-authorized user without a password, a second factor or a login screen.
 - Session level: Standard: no second factor is required by the app.
 
@@ -47,7 +47,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - Label: Service JWT Integration
 - Description: Used by a server-side program to call Salesforce APIs with a JWT.
-- Contact email: ${ADMIN_EMAIL}
+- Contact email: ${ECA_CONTACT_EMAIL__SERVICEJWTINTEGRATION}
 
 ## Parameters
 
