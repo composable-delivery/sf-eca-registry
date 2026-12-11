@@ -43,5 +43,6 @@ blueprint:
       - https://login.salesforce.com/services/oauth2/success
     scopes:
       - Api
+      - RefreshToken
     certificate:
       autoGenerate: true

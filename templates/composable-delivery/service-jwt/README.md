@@ -22,6 +22,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 ### What the app is allowed to do
 
 - Api: Read and change the org's data through the REST, SOAP and Bulk APIs, with the user's own permissions.
+- RefreshToken: Keep access after the user has left: the app can get new access tokens without the user being present.
 
 ### Where authorization codes are sent
 
@@ -32,7 +33,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - Client type: No consumer secret is used. The private key identifies the app.
 - Certificate: A 2048-bit key pair and a self-signed certificate valid 365 days are generated on this machine, unless a key for this app already exists here.
-- How long access lasts: Until the access token expires. No refresh token scope is granted, so the app cannot renew it.
+- How long access lasts: Refresh tokens expire 30 days after they are issued.
 - IP restrictions: Enforced: the login IP ranges on users' profiles apply to this app
 
 ### Certificate

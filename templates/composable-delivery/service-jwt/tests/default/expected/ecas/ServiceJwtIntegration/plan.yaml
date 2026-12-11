@@ -17,13 +17,16 @@ oauth:
     - https://login.salesforce.com/services/oauth2/success
   scopes:
     - Api
+    - RefreshToken
   certificate:
     autoGenerate: true
   isConsumerSecretOptional: true
 policies:
   ipRelaxationPolicyType: Enforce
   requiredSessionLevel: STANDARD
-  refreshTokenPolicyType: Zero
+  refreshTokenPolicyType: SpecificLifetime
+  refreshTokenValidityPeriod: 30
+  refreshTokenValidityUnit: Days
 source:
   packaged:
     layout: shared
