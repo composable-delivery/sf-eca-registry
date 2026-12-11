@@ -1,0 +1,19 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    },
+    {
+      "path": "unpackaged/ecas"
+    }
+  ],
+  "sourceApiVersion": "68.0",
+  "replacements": [
+    {
+      "filename": "unpackaged/ecas/extlClntAppOauthPolicies/ModelsApiClient_defaultPolicy.ecaOauthPlcy-meta.xml",
+      "stringToReplace": "${ECA_RUN_AS_USER__MODELSAPICLIENT}",
+      "replaceWithEnv": "ECA_RUN_AS_USER__MODELSAPICLIENT"
+    }
+  ]
+}

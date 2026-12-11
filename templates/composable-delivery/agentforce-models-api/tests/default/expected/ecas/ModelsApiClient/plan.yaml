@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-plan.schema.json
+# External Client App plan, as resolved for the deploy that produced this app's metadata.
+# Template: composable-delivery/agentforce-models-api 0.0.2
+
+apiVersion: eca/v1
+kind: ExternalClientAppPlan
+metadata:
+  name: ModelsApiClient
+  label: Models API Client
+  description: Used by a server-side program to call the Agentforce Models API.
+  contactEmail: admin@example.com
+  distributionState: Local
+  isProtected: false
+oauth:
+  flowType: client-credentials
+  scopes:
+    - Api
+    - SFApiPlatform
+  isNamedUserJwtEnabled: true
+policies:
+  ipRelaxationPolicyType: Enforce
+  requiredSessionLevel: STANDARD
+  refreshTokenPolicyType: Zero
+  clientCredentialsFlowUser: ${ECA_RUN_AS_USER__MODELSAPICLIENT}
+source:
+  packaged:
+    layout: shared
+    packageDirectory: unpackaged/ecas
+    files:
+      - unpackaged/ecas/externalClientApps/ModelsApiClient.eca-meta.xml
+      - unpackaged/ecas/extlClntAppOauthSettings/ModelsApiClient.ecaOauth-meta.xml
+      - unpackaged/ecas/permissionsets/ModelsApiClient_Access.permissionset-meta.xml
+  unpackaged:
+    layout: shared
+    packageDirectory: unpackaged/ecas
+    files:
+      - unpackaged/ecas/extlClntAppOauthPolicies/ModelsApiClient_defaultPolicy.ecaOauthPlcy-meta.xml
+      - unpackaged/ecas/extlClntAppPolicies/ModelsApiClient_defaultPolicy.ecaPlcy-meta.xml

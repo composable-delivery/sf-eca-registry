@@ -15,7 +15,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 ### Who can use the app
 
-- Users: Decided when the app is deployed, by the admin who deploys it. The plugin recommends admin-approved access: only users who hold a permission set made for the app can use it.
+- Users: Only users who hold the app's permission set can use it. The deploy creates that permission set, unless it is given another name or told not to.
 - Run-as user: Not named yet. The admin who deploys the app names the user with --run-as, and every access token acts as that user.
 - Login: None. Nobody signs in: the app gets its tokens with its consumer key and secret. Salesforce warns: "With this flow enabled, any person or app that has access to your external client app's consumer key and consumer secret can get an access token."
 - Assigned to the run-as user: No. Nobody holds these permission sets until they are assigned
@@ -29,7 +29,6 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - localhost:1717: http://localhost:1717/OauthRedirect (this machine: a program listening on that port receives the code)
 - Origin: The plan names no callback URL, so the plugin writes the one above.
-- Client: This plugin (sf eca mcp connect and sf eca proxy): http://localhost:1717/OauthRedirect
 - Use: This flow does not redirect anyone, but the org stores these URLs as the app's redirect targets.
 
 ### Client, tokens and network
@@ -43,7 +42,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - Label: Service Integration
 - Description: Used by a server-side program to call Salesforce APIs as one integration user.
-- Contact email: ${ADMIN_EMAIL}
+- Contact email: ${ECA_CONTACT_EMAIL__SERVICEINTEGRATION}
 
 ## Parameters
 

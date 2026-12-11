@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-plan.schema.json
+# External Client App plan, as resolved for the deploy that produced this app's metadata.
+# Template: composable-delivery/service-jwt 0.0.1
+
+apiVersion: eca/v1
+kind: ExternalClientAppPlan
+metadata:
+  name: ServiceJwtIntegration
+  label: Service JWT Integration
+  description: Used by a server-side program to call Salesforce APIs with a JWT.
+  contactEmail: admin@example.com
+  distributionState: Local
+  isProtected: false
+oauth:
+  flowType: jwt-bearer
+  callbackUrls:
+    - https://login.salesforce.com/services/oauth2/success
+  scopes:
+    - Api
+  certificate:
+    autoGenerate: true
+  isConsumerSecretOptional: true
+policies:
+  ipRelaxationPolicyType: Enforce
+  requiredSessionLevel: STANDARD
+  refreshTokenPolicyType: Zero
+source:
+  packaged:
+    layout: shared
+    packageDirectory: unpackaged/ecas
+    files:
+      - unpackaged/ecas/externalClientApps/ServiceJwtIntegration.eca-meta.xml
+      - unpackaged/ecas/extlClntAppOauthSettings/ServiceJwtIntegration.ecaOauth-meta.xml
+      - unpackaged/ecas/permissionsets/ServiceJwtIntegration_Access.permissionset-meta.xml
+  unpackaged:
+    layout: shared
+    packageDirectory: unpackaged/ecas
+    files:
+      - unpackaged/ecas/extlClntAppOauthPolicies/ServiceJwtIntegration_defaultPolicy.ecaOauthPlcy-meta.xml
+      - unpackaged/ecas/extlClntAppPolicies/ServiceJwtIntegration_defaultPolicy.ecaPlcy-meta.xml

@@ -15,7 +15,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 ### Who can use the app
 
-- Users: Decided when the app is deployed, by the admin who deploys it. The plugin recommends admin-approved access: only users who hold a permission set made for the app can use it.
+- Users: Only users who hold the app's permission set can use it. The deploy creates that permission set, unless it is given another name or told not to.
 - Session level: Standard: no second factor is required by the app.
 
 ### What the app is allowed to do
@@ -39,7 +39,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - Label: Sign In with Salesforce
 - Description: Used by a web application to sign people in with their Salesforce identity.
-- Contact email: ${ADMIN_EMAIL}
+- Contact email: ${ECA_CONTACT_EMAIL__SIGNINWITHSALESFORCE}
 
 ## Parameters
 

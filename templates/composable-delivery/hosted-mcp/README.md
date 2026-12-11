@@ -1,7 +1,7 @@
 <!-- summary:start -->
 # Salesforce Hosted MCP Server Client
 
-`composable-delivery/hosted-mcp` version 0.0.1
+`composable-delivery/hosted-mcp` version 0.0.2
 
 Template published by MuseLab (@composable-delivery), included in the official registry reviewed by its maintainers and shipped with this plugin version.
 
@@ -15,7 +15,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 ### Who can use the app
 
-- Users: Decided when the app is deployed, by the admin who deploys it. The plugin recommends admin-approved access: only users who hold a permission set made for the app can use it.
+- Users: Only users who hold the app's permission set can use it. The deploy creates that permission set, unless it is given another name or told not to.
 - Session level: Standard: no second factor is required by the app.
 
 ### What the app is allowed to do
@@ -45,12 +45,12 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - Label: Salesforce MCP: This plugin
 - Description: Used by MCP clients to connect to the Hosted MCP servers run by Salesforce.
-- Contact email: ${ADMIN_EMAIL}
+- Contact email: ${ECA_CONTACT_EMAIL__SALESFORCEHOSTEDMCP}
 
 ## Parameters
 
 - NAME (string, required), default: SalesforceHostedMcp
-- ADMIN_EMAIL (email, required)
+- ADMIN_EMAIL (email)
 - MCP_CLIENTS (mcp-clients, required), default: sf-eca
 
 ## Risks
@@ -70,7 +70,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 ## Description from MuseLab
 
 - Name: Salesforce Hosted MCP Server Client
-- Version: 0.0.1
+- Version: 0.0.2
 - Says it is for: Salesforce Hosted MCP Servers
 - Category: AI & Agents
 - Summary: For connecting an MCP client, such as Claude, ChatGPT or Cursor, to a Salesforce hosted MCP server.
