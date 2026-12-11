@@ -1,0 +1,19 @@
+apiVersion: eca/v1
+kind: ExternalClientAppPlan
+metadata:
+  name: ServiceIntegration
+  label: Service Integration
+  description: Used by a server-side program to call Salesforce APIs as one integration user.
+  contactEmail: admin@example.com
+  distributionState: Local
+  isProtected: false
+oauth:
+  flowType: client-credentials
+  scopes:
+    - Api
+policies:
+  permittedUsersPolicyType: AdminApprovedPreAuthorized
+  ipRelaxationPolicyType: Enforce
+  requiredSessionLevel: STANDARD
+  refreshTokenPolicyType: Zero
+  clientCredentialsFlowUser: integration.user@example.com

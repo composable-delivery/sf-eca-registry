@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-template.schema.json
+apiVersion: eca/v1
+kind: ExternalClientAppTemplate
+
+metadata:
+  id: service-client-credentials
+  name: Service Integration with Client Credentials
+  version: 0.0.1
+  platform:
+    name: OAuth 2.0 client credentials flow client
+    documentationUrl: https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_client_credentials_flow.htm
+  category: Custom
+  tags:
+    - integration
+    - service
+    - client-credentials
+  summary: For a server-side program that calls Salesforce APIs as one integration user, with no person present.
+  description: "Connects a backend service to Salesforce APIs. Nobody signs in: the admin who deploys the app chooses the Salesforce user the service runs as, with --run-as."
+
+parameters:
+  - id: NAME
+    label: App API Name
+    type: string
+    default: ServiceIntegration
+    required: true
+    helpText: API name for the External Client App in your org, for example BillingService.
+    validationRegex: ^[a-zA-Z][a-zA-Z0-9_]*[a-zA-Z0-9]$
+
+  - id: ADMIN_EMAIL
+    label: Administrator Contact Email
+    type: email
+    helpText: Email address of the person responsible for this app.
+
+blueprint:
+  appMetadata:
+    name: ${NAME}
+    label: Service Integration
+    description: Used by a server-side program to call Salesforce APIs as one integration user.
+    contactEmail: ${ADMIN_EMAIL}
+  oauth:
+    flowType: client-credentials
+    scopes:
+      - Api
