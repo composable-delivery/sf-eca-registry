@@ -1,0 +1,24 @@
+apiVersion: eca/v1
+kind: ExternalClientAppPlan
+metadata:
+  name: SignInWithSalesforce
+  label: Sign In with Salesforce
+  description: Used by a web application to sign people in with their Salesforce identity.
+  contactEmail: admin@example.com
+  distributionState: Local
+  isProtected: false
+oauth:
+  flowType: web-server
+  callbackUrls:
+    - https://app.example.com/callback
+  scopes:
+    - OpenID
+    - Profile
+    - Email
+  isPkceRequired: true
+  isRefreshTokenRotationEnabled: true
+policies:
+  permittedUsersPolicyType: AdminApprovedPreAuthorized
+  ipRelaxationPolicyType: Enforce
+  requiredSessionLevel: STANDARD
+  refreshTokenPolicyType: Zero
