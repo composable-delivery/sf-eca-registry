@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-plan.schema.json
+template:
+  ref: composable-delivery/oidc-sign-in
+  version: 0.0.1
+parameters:
+  CALLBACK_URL: https://app.example.com/callback

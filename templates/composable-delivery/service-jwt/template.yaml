@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-template.schema.json
+name: Service Integration with JWT
+version: 0.0.1
+summary: For a server-side program that calls Salesforce APIs as a user it names, with no person present.
+description: Connects a backend job or service to Salesforce APIs. It signs in with a JWT, so no person has to be present.
+platform:
+  name: OAuth 2.0 JWT bearer flow client
+  documentation: https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_jwt_flow.htm
+tags: [integration, service, jwt]
+app:
+  name: ServiceJwtIntegration
+  label: Service JWT Integration
+  description: Used by a server-side program to call Salesforce APIs with a JWT.
+  oauth:
+    scopes: [Api, RefreshToken]
+    callbackUrls: ["https://login.salesforce.com/services/oauth2/success"]
+    web-server:
+      secret: optional
+    jwt-bearer: {}

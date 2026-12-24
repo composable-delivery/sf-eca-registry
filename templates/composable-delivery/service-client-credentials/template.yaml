@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-template.schema.json
+name: Service Integration with Client Credentials
+version: 0.0.1
+summary: For a server-side program that calls Salesforce APIs as one integration user, with no person present.
+description: Connects a backend service to Salesforce APIs. Nobody signs in. The run-as user is chosen in the org that receives the app.
+platform:
+  name: OAuth 2.0 client credentials flow client
+  documentation: https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_client_credentials_flow.htm
+tags: [integration, service, client-credentials]
+app:
+  name: ServiceIntegration
+  label: Service Integration
+  description: Used by a server-side program to call Salesforce APIs as one integration user.
+  oauth:
+    scopes: [Api]
+    callbackUrls: ["http://localhost:1717/OauthRedirect"]
+    client-credentials: {}

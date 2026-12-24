@@ -1,7 +1,7 @@
 <!-- summary:start -->
 # Salesforce Authentication Provider
 
-`composable-delivery/salesforce-auth-provider` version 0.0.1
+`composable-delivery/salesforce-auth-provider` version 0.0.2
 
 Template published by MuseLab (@composable-delivery), included in the official registry reviewed by its maintainers and shipped with this plugin version.
 
@@ -10,12 +10,14 @@ Template published by MuseLab (@composable-delivery), included in the official r
 ### What is deployed
 
 - App: AuthProviderLogin
+- Kind: Users sign in: server-side web app. Purpose: Automation and iPaaS
+- Template use: For any app of this kind
 - Sign-in flow: Authorization code (web server): a user signs in through a browser and approves the app.
 - Distribution: Local: the app exists in this org only
 
 ### Who can use the app
 
-- Users: Decided when the app is deployed, by the admin who deploys it. The plugin recommends admin-approved access: only users who hold a permission set made for the app can use it.
+- Users: Only users assigned the app's permission set can use it. The deploy creates that permission set, unless it is given another name or told not to.
 - Session level: Standard: no second factor is required by the app.
 
 ### What the app is allowed to do
@@ -29,7 +31,7 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 ### Client, tokens and network
 
-- Client type: Holds a secret: the consumer secret is needed to turn an authorization code into a token.
+- Client type: Has a secret: the client secret is needed to turn an authorization code into a token.
 - PKCE: Required: an intercepted authorization code cannot be redeemed on its own
 - How long access lasts: Refresh tokens expire 30 days after they are issued. Each refresh replaces the refresh token.
 - IP restrictions: Enforced: the login IP ranges on users' profiles apply to this app
@@ -38,12 +40,9 @@ Template published by MuseLab (@composable-delivery), included in the official r
 
 - Label: Auth Provider Login
 - Description: Used by another Salesforce org to sign in to this one through an Authentication Provider.
-- Contact email: ${ADMIN_EMAIL}
 
 ## Parameters
 
-- NAME (string, required), default: AuthProviderLogin
-- ADMIN_EMAIL (email, required)
 - CALLBACK_URL (string, required)
 
 ## Risks
@@ -63,14 +62,12 @@ None reported.
 ## Description from MuseLab
 
 - Name: Salesforce Authentication Provider
-- Version: 0.0.1
+- Version: 0.0.2
 - Says it is for: Salesforce Authentication Provider
-- Category: iPaaS & Automation
+- Purpose: Automation and iPaaS
 - Summary: For the org that another Salesforce org signs in to through a Salesforce Authentication Provider.
 - Description: Deploy this app in the identity provider org. The other org's Authentication Provider is then set up with this app's credentials, and shows the callback address this app needs.
 - Documentation link: https://help.salesforce.com/s/articleView?id=xcloud.sso_provider_sfdc.htm
 - Tags: auth-provider, cross-org
-- Parameter NAME: App API Name: API name for the External Client App in the identity provider org, for example AuthProviderLogin.
-- Parameter ADMIN_EMAIL: Administrator Contact Email: Email address of the person responsible for this app.
 - Parameter CALLBACK_URL: Callback URL: The Callback URL the Authentication Provider shows, copied as it is. The provider needs this app's consumer key first, so deploy once with the address you expect and deploy again with the one it shows [...]
 <!-- summary:end -->

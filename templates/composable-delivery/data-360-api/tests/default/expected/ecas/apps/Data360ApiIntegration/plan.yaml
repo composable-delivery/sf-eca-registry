@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-plan.schema.json
+template:
+  ref: composable-delivery/data-360-api
+  version: 0.0.2
