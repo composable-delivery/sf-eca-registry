@@ -1,6 +1,6 @@
 {
   "name": "@composable-delivery/sf-eca-registry-bundle",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Release bundle of the official sf eca template registry.",
   "license": "BSD-3-Clause",
   "files": ["dist"],
