@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-plan.schema.json
+template:
+  ref: composable-delivery/tableau-server
+  version: 0.0.2
+parameters:
+  TABLEAU_SERVER_FQDN: tableau.example.com

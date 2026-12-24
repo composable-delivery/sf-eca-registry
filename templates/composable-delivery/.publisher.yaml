@@ -4,4 +4,5 @@ account:
   id: 187244360
   type: Organization
 displayName: MuseLab
-submitters: [1697127]
+submitters:
+  - 1697127

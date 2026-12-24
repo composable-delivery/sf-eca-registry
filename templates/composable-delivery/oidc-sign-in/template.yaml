@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://sf-cli-plugin-eca.vercel.app/schemas/eca-template.schema.json
+name: Sign In with Salesforce
+version: 0.0.1
+summary: For a web application that lets people sign in with their Salesforce identity and reads nothing else.
+description: Lets a web application sign people in with Salesforce through OpenID Connect and learn who they are. It does not call Salesforce data APIs.
+platform:
+  name: OpenID Connect sign-in with Salesforce
+  documentation: https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_web_server_flow.htm
+tags: [openid-connect, sign-in, identity]
+parameters:
+  CALLBACK_URL:
+    type: string
+    label: Callback URL
+    required: true
+    help: Address on your web application that receives the sign-in response from Salesforce, for example https://app.example.com/oauth/callback. An http://localhost address can be used while developing.
+    pattern: ^(https://[^\s]+|http://(localhost|127\.0\.0\.1)(:\d+)?(/[^\s]*)?)$
+app:
+  name: SignInWithSalesforce
+  label: Sign In with Salesforce
+  description: Used by a web application to sign people in with their Salesforce identity.
+  oauth:
+    scopes: [OpenID, Profile, Email]
+    callbackUrls: ["${CALLBACK_URL}"]
